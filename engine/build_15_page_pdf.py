@@ -3,7 +3,6 @@ from xhtml2pdf import pisa
 import pypdf
 
 PDF_OUTPUT = os.path.join(os.path.dirname(__file__), "..", "PROJECT_REPORT.pdf")
-HTML_OUTPUT = os.path.join(os.path.dirname(__file__), "..", "PROJECT_REPORT.html")
 
 def build_15_page_report():
     print("Building detailed 15-page academic capstone report...")
@@ -1176,17 +1175,10 @@ LAB_SPACE            | CALIBRATION    | 1          | 0          | Rs.     350.00
 </html>
 """
 
-    with open(HTML_OUTPUT, "w", encoding="utf-8") as f:
-        f.write(combined_html)
-    print(f"Generated structured HTML with {len(pages)} page blocks -> {HTML_OUTPUT}")
-
-    # Compile to PDF using pisa
+    # Compile directly to PDF using pisa
     print(f"Compiling PDF using xhtml2pdf to {PDF_OUTPUT}...")
-    with open(HTML_OUTPUT, "r", encoding="utf-8") as f_in:
-        raw_html = f_in.read()
-    
     with open(PDF_OUTPUT, "wb") as f_out:
-        pisa_status = pisa.CreatePDF(raw_html, dest=f_out)
+        pisa_status = pisa.CreatePDF(combined_html, dest=f_out)
 
     if pisa_status.err:
         print(f"Error during PDF compilation: {pisa_status.err}")
