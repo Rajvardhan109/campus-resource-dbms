@@ -4,140 +4,257 @@
 <meta charset="UTF-8">
 <title>DBMS Capstone Project Report - ETCCMS304</title>
 <style>
-  @page { size: A4; margin: 18mm; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1e293b; max-width: 900px; margin: auto; padding: 25px; }
-  h1 { color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 8px; margin-top: 28px; font-size: 22px; }
-  h2 { color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-top: 24px; font-size: 17px; }
-  h3 { color: #1e293b; margin-top: 16px; font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 12px; }
-  th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
-  th { background-color: #f1f5f9; color: #0f172a; font-weight: 600; }
-  tr:nth-child(even) { background-color: #f8fafc; }
-  pre, code { font-family: Consolas, 'Courier New', monospace; font-size: 11px; background-color: #0f172a; color: #38bdf8; padding: 10px; border-radius: 6px; overflow-x: auto; }
-  p, li { font-size: 13px; text-align: justify; }
-  .cover-page { border: 3px double #2563eb; padding: 35px; text-align: center; margin-bottom: 35px; background: #f8fafc; border-radius: 8px; }
-  .cover-title { font-size: 24px; font-weight: 800; color: #1e3a8a; margin: 14px 0; }
-  .cover-subtitle { font-size: 15px; font-weight: 600; color: #475569; margin-bottom: 20px; }
-  .cover-meta { margin-top: 25px; font-size: 13px; color: #334155; line-height: 1.8; }
+  @page {
+    size: A4;
+    margin: 16mm 18mm 18mm 18mm;
+    @bottom-center {
+      content: counter(page);
+    }
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.5;
+    color: #111827;
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+  }
+  h1 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #0f172a;
+    border-bottom: 2.5px solid #1e3a8a;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    font-size: 20px;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1e3a8a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin-top: 24px;
+    font-size: 16px;
+  }
+  h3 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #334155;
+    margin-top: 18px;
+    font-size: 14px;
+  }
+  p, li {
+    font-size: 13px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 11px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid #94a3b8;
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10.5px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    line-height: 1.4;
+  }
+  code {
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    background-color: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0369a1;
+  }
+  pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+  }
+  .cover-page {
+    border: 3px double #1e3a8a;
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    background: #ffffff;
+    border-radius: 4px;
+  }
+  .cover-inst {
+    font-size: 13px;
+    font-weight: 800;
+    color: #475569;
+    letter-spacing: 1.5px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  .cover-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 18px 0 8px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  .cover-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  .cover-meta {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #1e293b;
+    line-height: 1.9;
+  }
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
   @media print {
-    body { padding: 0; }
+    body { padding: 0; max-width: 100%; }
     .no-print { display: none; }
-    .page-break { page-break-after: always; }
   }
 </style>
 </head>
 <body>
 
-<div class="no-print" style="background:#e0e7ff; padding:12px; border-radius:8px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
-  <span style="font-weight:600; color:#3730a3;">📄 Printable DBMS Capstone Project Report</span>
-  <button onclick="window.print()" style="background:#4338ca; color:white; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">🖨️ Print / Save as PDF</button>
+<div class="no-print" style="background:#e0e7ff; padding:12px 18px; border-radius:6px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; font-family:'Segoe UI',sans-serif;">
+  <span style="font-weight:600; color:#3730a3;">[DOCUMENT] ETCCMS304 DBMS Capstone Project Submission Report</span>
+  <button onclick="window.print()" style="background:#4338ca; color:white; border:none; padding:7px 16px; border-radius:5px; font-weight:bold; cursor:pointer;">Print / Save as PDF</button>
 </div>
 
 <div class="cover-page">
-  <div style="font-size: 13px; font-weight: 700; color: #64748b; letter-spacing: 1px;">DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING</div>
-  <div class="cover-title">SMART CAMPUS RESOURCE & LAB BOOKING SYSTEM</div>
-  <div class="cover-subtitle">REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT</div>
-  <hr style="width: 60%; border: 0; height: 1px; background: #cbd5e1; margin: 18px auto;">
+  <div class="cover-inst">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+  <div class="cover-title">SMART CAMPUS RESOURCE &amp; LAB BOOKING SYSTEM</div>
+  <div class="cover-subtitle">REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT (ETCCMS304)</div>
+  <hr style="width: 50%; border: 0; height: 1.5px; background: #cbd5e1; margin: 18px auto;">
   <div class="cover-meta">
-    <strong>Course Code:</strong> Database Management Systems (ETCCMS304)<br>
-    <strong>Academic Program:</strong> B.Tech. Computer Science & Engineering / Data Science / Cyber Security<br>
+    <strong>Academic Degree:</strong> Bachelor of Technology (B.Tech.)<br>
+    <strong>Specialization:</strong> Computer Science &amp; Engineering / Cyber Security / Data Science<br>
     <strong>Semester:</strong> III &nbsp;|&nbsp; <strong>Academic Year:</strong> 2026–2027<br><br>
     <strong>Submitted by:</strong><br>
-    <span style="font-size:15px; font-weight:bold; color:#0f172a;">Rajvardhan Singh</span><br>
-    Email: rajvardhan9875@gmail.com
+    <span style="font-size:16px; font-weight:bold; color:#0f172a; font-family:'Segoe UI', Arial, sans-serif;">Rajvardhan Singh</span><br>
+    Institutional Email: <code>rajvardhan9875@gmail.com</code><br><br>
+    <strong>Curriculum Outcomes Addressed:</strong> CO1 (Relational Design &amp; Normalization), CO2 (Complex SQL &amp; Optimization),<br>
+    CO3 (ACID, Concurrency &amp; Security), CO4 (NoSQL Document Store &amp; Polyglot Persistence)
   </div>
 </div>
 
 <div class="page-break"></div>
-<div id="content">
+
+<div class="report-content">
 <h1>REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT REPORT</h1>
-<h2>SMART CAMPUS RESOURCE & LAB BOOKING SYSTEM</h2>
-<p>**Course Code:** ETCCMS304 | **Course Name:** Database Management Systems  </p>
-<p>**Program:** B.Tech. Computer Science & Engineering / Data Science / Cyber Security (Semester III)  </p>
-<p>**Academic Year:** 2026–2027  </p>
-<p>**Submitted By:**  </p>
-<p>**Name:** Rajvardhan Singh  </p>
-<p>**Email:** rajvardhan9875@gmail.com  </p>
-<p>**Course Outcomes Addressed:** CO1, CO2, CO3, CO4  </p>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
+<h2>SMART CAMPUS RESOURCE &amp; LAB BOOKING SYSTEM</h2>
+<p><strong>Course Code:</strong> ETCCMS304 | <strong>Course Name:</strong> Database Management Systems<br />
+<strong>Program:</strong> B.Tech. Computer Science &amp; Engineering / Data Science / Cyber Security (Semester III)<br />
+<strong>Academic Year:</strong> 2026–2027  </p>
+<p><strong>Submitted By:</strong><br />
+<strong>Name:</strong> Rajvardhan Singh<br />
+<strong>Email:</strong> rajvardhan9875@gmail.com<br />
+<strong>Course Outcomes Addressed:</strong> CO1, CO2, CO3, CO4  </p>
+<hr />
 <h2>CANDIDATE DECLARATION</h2>
-<p>I hereby certify that the work presented in this Capstone Project Report entitled **"Smart Campus Resource & Lab Booking System"** is an authentic and original record of my own engineering work carried out as part of the curriculum requirements for Database Management Systems (ETCCMS304).</p>
+<p>I hereby certify that the work presented in this Capstone Project Report entitled <strong>"Smart Campus Resource &amp; Lab Booking System"</strong> is an authentic and original record of my own engineering work carried out as part of the curriculum requirements for Database Management Systems (ETCCMS304).</p>
 <p>All mathematical proofs, functional dependency closures, normalization decompositions (1NF $\to$ 3NF/BCNF), SQL DDL/DML implementations, concurrency transaction scripts, triggers, and NoSQL aggregation pipelines presented herein are developed by me with complete integrity and zero generic content.</p>
-<p>**Student Signature:** Rajvardhan Singh  </p>
-<p>**Date:** December 1, 2026  </p>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
+<p><strong>Student Signature:</strong> Rajvardhan Singh<br />
+<strong>Date:</strong> December 1, 2026  </p>
+<hr />
 <h2>TABLE OF CONTENTS</h2>
-<p>1. **Executive Summary & Institutional Context**</p>
-<p>2. **Phase 1: Requirements Engineering & Formal Business Rules**</p>
-<p>   - 1.1 Problem Formulation</p>
-<p>   - 1.2 System Scope & Stakeholder Hierarchy</p>
-<p>   - 1.3 12 Mandatory Enterprise Business Rules</p>
-<p>   - 1.4 Finite State Machine (Booking Lifecycle)</p>
-<p>3. **Phase 2: Conceptual Database Design (ER / EER Modeling)**</p>
-<p>   - 2.1 EER Entity-Relationship Architecture</p>
-<p>   - 2.2 Structural Constraints (Cardinality & Participation)</p>
-<p>   - 2.3 Specialization & Generalization Hierarchy</p>
-<p>4. **Phase 3: Relational Design, Functional Dependencies & Normalization**</p>
-<p>   - 3.1 Relational Schema Definitions</p>
-<p>   - 3.2 Formal Functional Dependency (FD) Set</p>
-<p>   - 3.3 Candidate Key Closure Algorithm Computations</p>
-<p>   - 3.4 Step-by-Step Normalization (1NF $\to$ 2NF $\to$ 3NF)</p>
-<p>   - 3.5 Lossless Join Decomposition Proof (Heath’s Theorem)</p>
-<p>   - 3.6 Dependency Preservation Proof</p>
-<p>   - 3.7 Boyce-Codd Normal Form (BCNF) Discussion</p>
-<p>5. **Phase 4: SQL Implementation & Operational Dataset**</p>
-<p>   - 4.1 Schema DDL & Declarative Integrity Constraints</p>
-<p>   - 4.2 Seed Dataset (276 Meaningful Campus Records)</p>
-<p>   - 4.3 Advanced Complex SQL Query Suite</p>
-<p>   - 4.4 Relational Views & B-Tree Index Optimization with EXPLAIN Plans</p>
-<p>6. **Phase 5: Transactions, Concurrency, Triggers & Security**</p>
-<p>   - 5.1 ACID Transaction Scenarios (COMMIT, ROLLBACK, SAVEPOINT)</p>
-<p>   - 5.2 Mandatory Two-Session Concurrency Experiment (Race Condition Proof)</p>
-<p>   - 5.3 Automated Database Triggers</p>
-<p>   - 5.4 Role-Based Access Control (RBAC) & SQL Injection Defense</p>
-<p>7. **Phase 6: CO4 NoSQL Document Extension (MongoDB 9.0)**</p>
-<p>   - 6.1 Polyglot Persistence Architecture Rationale</p>
-<p>   - 6.2 Semi-Structured Hardware Telemetry Schema</p>
-<p>   - 6.3 Automated Relational-to-Document ETL Pipeline</p>
-<p>   - 6.4 Multi-Stage Aggregation Pipeline & MTTR Analysis</p>
-<p>   - 6.5 CAP Theorem & Distributed System Trade-offs</p>
-<p>8. **Phase 7: Testing, Verification & Evidence Matrix**</p>
-<p>   - 8.1 15-Point Automated Verification Suite</p>
-<p>   - 8.2 Execution Trace Logs</p>
-<p>9. **Project Enhancement: Live Interactive Verification Portal**</p>
-<p>10. **Conclusion & Future Directions**</p>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>1. EXECUTIVE SUMMARY & INSTITUTIONAL CONTEXT</h2>
+<ol>
+<li><strong>Executive Summary &amp; Institutional Context</strong></li>
+<li><strong>Phase 1: Requirements Engineering &amp; Formal Business Rules</strong></li>
+<li>1.1 Problem Formulation</li>
+<li>1.2 System Scope &amp; Stakeholder Hierarchy</li>
+<li>1.3 12 Mandatory Enterprise Business Rules</li>
+<li>1.4 Finite State Machine (Booking Lifecycle)</li>
+<li><strong>Phase 2: Conceptual Database Design (ER / EER Modeling)</strong></li>
+<li>2.1 EER Entity-Relationship Architecture</li>
+<li>2.2 Structural Constraints (Cardinality &amp; Participation)</li>
+<li>2.3 Specialization &amp; Generalization Hierarchy</li>
+<li><strong>Phase 3: Relational Design, Functional Dependencies &amp; Normalization</strong></li>
+<li>3.1 Relational Schema Definitions</li>
+<li>3.2 Formal Functional Dependency (FD) Set</li>
+<li>3.3 Candidate Key Closure Algorithm Computations</li>
+<li>3.4 Step-by-Step Normalization (1NF $\to$ 2NF $\to$ 3NF)</li>
+<li>3.5 Lossless Join Decomposition Proof (Heath’s Theorem)</li>
+<li>3.6 Dependency Preservation Proof</li>
+<li>3.7 Boyce-Codd Normal Form (BCNF) Discussion</li>
+<li><strong>Phase 4: SQL Implementation &amp; Operational Dataset</strong></li>
+<li>4.1 Schema DDL &amp; Declarative Integrity Constraints</li>
+<li>4.2 Seed Dataset (276 Meaningful Campus Records)</li>
+<li>4.3 Advanced Complex SQL Query Suite</li>
+<li>4.4 Relational Views &amp; B-Tree Index Optimization with EXPLAIN Plans</li>
+<li><strong>Phase 5: Transactions, Concurrency, Triggers &amp; Security</strong></li>
+<li>5.1 ACID Transaction Scenarios (COMMIT, ROLLBACK, SAVEPOINT)</li>
+<li>5.2 Mandatory Two-Session Concurrency Experiment (Race Condition Proof)</li>
+<li>5.3 Automated Database Triggers</li>
+<li>5.4 Role-Based Access Control (RBAC) &amp; SQL Injection Defense</li>
+<li><strong>Phase 6: CO4 NoSQL Document Extension (MongoDB 9.0)</strong></li>
+<li>6.1 Polyglot Persistence Architecture Rationale</li>
+<li>6.2 Semi-Structured Hardware Telemetry Schema</li>
+<li>6.3 Automated Relational-to-Document ETL Pipeline</li>
+<li>6.4 Multi-Stage Aggregation Pipeline &amp; MTTR Analysis</li>
+<li>6.5 CAP Theorem &amp; Distributed System Trade-offs</li>
+<li><strong>Phase 7: Testing, Verification &amp; Evidence Matrix</strong></li>
+<li>8.1 15-Point Automated Verification Suite</li>
+<li>8.2 Execution Trace Logs</li>
+<li><strong>Project Enhancement: Live Interactive Verification Portal</strong></li>
+<li><strong>Conclusion &amp; Future Directions</strong></li>
+</ol>
+<hr />
+<h2>1. EXECUTIVE SUMMARY &amp; INSTITUTIONAL CONTEXT</h2>
 <p>Modern academic campuses host high-capital computational facilities: high-performance GPU clusters, semiconductor design suites, compiler testbeds, additive manufacturing laboratories, and specialized instrumentation. </p>
-<p>Historically, allocation of these resources relied on disparate spreadsheets and departmental emails, causing **scheduling collisions, untracked hardware downtime, shadow bookings, and zero concurrency guarantees**.</p>
-<p>This project establishes a centralized, ACID-compliant database architecture engineered for high concurrency. Built on a hybrid **Polyglot Persistence** architecture, it combines a strict relational OLTP core (SQLite in WAL mode / PostgreSQL / MySQL) with a document-oriented lake (MongoDB) for semi-structured IoT hardware diagnostics.</p>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>2. PHASE 1: REQUIREMENTS ENGINEERING & FORMAL BUSINESS RULES</h2>
-<h3>2.1 Problem Formulation & Stakeholder Personas</h3>
-<p>The system serves five core user personas:</p>
-<p>1. **Student / Research Scholar (`ROLE_STUDENT`):** Reserves computer terminals and project kits up to a 4-hour quota.</p>
-<p>2. **Faculty / Principal Investigator (`ROLE_FACULTY`):** Reserves labs and seminar halls for academic courses and sponsored grants up to an 8-hour quota.</p>
-<p>3. **Lab Coordinator / Technician (`ROLE_LAB_COORD`):** Reviews pending requests, schedules preventative maintenance, and oversees physical check-ins.</p>
-<p>4. **Department Head (`ROLE_DEPT_HOD`):** Exercises escalation authority for contested allocations.</p>
-<p>5. **Campus Administrator (`ROLE_SYS_ADMIN`):** Governs master infrastructure and RBAC permissions.</p>
+<p>Historically, allocation of these resources relied on disparate spreadsheets and departmental emails, causing <strong>scheduling collisions, untracked hardware downtime, shadow bookings, and zero concurrency guarantees</strong>.</p>
+<p>This project establishes a centralized, ACID-compliant database architecture engineered for high concurrency. Built on a hybrid <strong>Polyglot Persistence</strong> architecture, it combines a strict relational OLTP core (SQLite in WAL mode / PostgreSQL / MySQL) with a document-oriented lake (MongoDB) for semi-structured IoT hardware diagnostics.</p>
+<hr />
+<h2>2. PHASE 1: REQUIREMENTS ENGINEERING &amp; FORMAL BUSINESS RULES</h2>
+<h3>2.1 Problem Formulation &amp; Stakeholder Personas</h3>
+<p>The system serves five core user personas:
+1. <strong>Student / Research Scholar (<code>ROLE_STUDENT</code>):</strong> Reserves computer terminals and project kits up to a 4-hour quota.
+2. <strong>Faculty / Principal Investigator (<code>ROLE_FACULTY</code>):</strong> Reserves labs and seminar halls for academic courses and sponsored grants up to an 8-hour quota.
+3. <strong>Lab Coordinator / Technician (<code>ROLE_LAB_COORD</code>):</strong> Reviews pending requests, schedules preventative maintenance, and oversees physical check-ins.
+4. <strong>Department Head (<code>ROLE_DEPT_HOD</code>):</strong> Exercises escalation authority for contested allocations.
+5. <strong>Campus Administrator (<code>ROLE_SYS_ADMIN</code>):</strong> Governs master infrastructure and RBAC permissions.</p>
 <h3>2.2 12 Mandatory Enterprise Business Rules</h3>
-<li>**BR-01 (Temporal Validity):** $\text{end\_time} > \text{start\_time} \land \text{start\_time} \ge \text{current\_time}$.</li>
-<li>**BR-02 (Interval Non-Overlap):** For any resource $R$, no two confirmed bookings $[S_1, E_1)$ and $[S_2, E_2)$ may satisfy $S_1 < E_2 \land S_2 < E_1$.</li>
-<li>**BR-03 (Maintenance Blackout):** Creating a maintenance record immediately suppresses resource booking availability.</li>
-<li>**BR-04 (Role Quotas):** Maximum continuous allocation is strictly capped: 4 hours for students, 8 hours for faculty.</li>
-<li>**BR-05 (Lead Time Buffer):** Booking requests must be placed at least 1 hour in advance.</li>
-<li>**BR-06 (Atomic State Lifecycle):** Requests strictly transition: `PENDING` $\to$ `APPROVED`/`REJECTED` $\to$ `IN_USE` $\to$ `COMPLETED`/`CANCELLED`.</li>
-<li>**BR-07 (Hardware Cooldown):** High-density computing clusters enforce a 30-minute cooling buffer post-utilization.</li>
-<li>**BR-08 (Two-Phase Cancellation):** Completed bookings cannot be cancelled retrospectively.</li>
-<li>**BR-09 (No-Show Reclamation):** If check-in telemetry is absent within 30 minutes of $S$, the slot is marked forfeit.</li>
-<li>**BR-10 (Departmental Ceiling):** No single department may monopolize over 60% of shared auditoriums in a rolling week.</li>
-<li>**BR-11 (Immutable Auditability):** Cancellation and approval transitions generate append-only audit records.</li>
-<li>**BR-12 (Spatial Coupling):** Equipment must be physically linked to its authorized room location.</li>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
+<ul>
+<li><strong>BR-01 (Temporal Validity):</strong> $\text{end_time} &gt; \text{start_time} \land \text{start_time} \ge \text{current_time}$.</li>
+<li><strong>BR-02 (Interval Non-Overlap):</strong> For any resource $R$, no two confirmed bookings $[S_1, E_1)$ and $[S_2, E_2)$ may satisfy $S_1 &lt; E_2 \land S_2 &lt; E_1$.</li>
+<li><strong>BR-03 (Maintenance Blackout):</strong> Creating a maintenance record immediately suppresses resource booking availability.</li>
+<li><strong>BR-04 (Role Quotas):</strong> Maximum continuous allocation is strictly capped: 4 hours for students, 8 hours for faculty.</li>
+<li><strong>BR-05 (Lead Time Buffer):</strong> Booking requests must be placed at least 1 hour in advance.</li>
+<li><strong>BR-06 (Atomic State Lifecycle):</strong> Requests strictly transition: <code>PENDING</code> $\to$ <code>APPROVED</code>/<code>REJECTED</code> $\to$ <code>IN_USE</code> $\to$ <code>COMPLETED</code>/<code>CANCELLED</code>.</li>
+<li><strong>BR-07 (Hardware Cooldown):</strong> High-density computing clusters enforce a 30-minute cooling buffer post-utilization.</li>
+<li><strong>BR-08 (Two-Phase Cancellation):</strong> Completed bookings cannot be cancelled retrospectively.</li>
+<li><strong>BR-09 (No-Show Reclamation):</strong> If check-in telemetry is absent within 30 minutes of $S$, the slot is marked forfeit.</li>
+<li><strong>BR-10 (Departmental Ceiling):</strong> No single department may monopolize over 60% of shared auditoriums in a rolling week.</li>
+<li><strong>BR-11 (Immutable Auditability):</strong> Cancellation and approval transitions generate append-only audit records.</li>
+<li><strong>BR-12 (Spatial Coupling):</strong> Equipment must be physically linked to its authorized room location.</li>
+</ul>
+<hr />
 <h2>3. PHASE 2: CONCEPTUAL DATABASE DESIGN (ER / EER MODELING)</h2>
 <h3>3.1 EER Specialization Hierarchy</h3>
-<p>All physical and movable campus facilities generalize into a master `RESOURCE` entity, which decomposes into two disjoint, total subclasses:</p>
-<pre>                       +-----------------------+
+<p>All physical and movable campus facilities generalize into a master <code>RESOURCE</code> entity, which decomposes into two disjoint, total subclasses:</p>
+<pre><code>                       +-----------------------+
                        |       RESOURCE        |
                        |  PK: resource_id      |
                        |  UK: resource_tag     |
@@ -154,90 +271,96 @@
                  | workstation_cnt |   | storage_locker_id  |
                  | is_air_cond     |   | max_checkout_days  |
                  +-----------------+   +--------------------+
-</pre>
+</code></pre>
 <h3>3.2 Structural Constraints</h3>
-<li>`DEPARTMENT` $(1) \longleftrightarrow (N)$ `USER` (Partial / Total)</li>
-<li>`LOCATION` $(1) \longleftrightarrow (N)$ `RESOURCE` (Partial / Total)</li>
-<li>`RESOURCE` $(M) \longleftrightarrow (N)$ `RESOURCE_AMENITY` resolved via `RESOURCE_AMENITY_MAP`</li>
-<li>`USER` $(1) \longleftrightarrow (N)$ `BOOKING` (Partial / Total)</li>
-<li>`RESOURCE` $(1) \longleftrightarrow (N)$ `BOOKING` (Partial / Total)</li>
-<li>`BOOKING` $(1) \longleftrightarrow (1)$ `BOOKING_APPROVAL` (Partial / Total)</li>
-<li>`BOOKING` $(1) \longleftrightarrow (1)$ `USAGE_TELEMETRY_LOGS` (Partial / Total)</li>
-<li>`BOOKING` $(1) \longleftrightarrow (1)$ `CANCELLATION_AUDIT` (Partial / Total)</li>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>4. PHASE 3: RELATIONAL DESIGN, FUNCTIONAL DEPENDENCIES & NORMALIZATION</h2>
+<ul>
+<li><code>DEPARTMENT</code> $(1) \longleftrightarrow (N)$ <code>USER</code> (Partial / Total)</li>
+<li><code>LOCATION</code> $(1) \longleftrightarrow (N)$ <code>RESOURCE</code> (Partial / Total)</li>
+<li><code>RESOURCE</code> $(M) \longleftrightarrow (N)$ <code>RESOURCE_AMENITY</code> resolved via <code>RESOURCE_AMENITY_MAP</code></li>
+<li><code>USER</code> $(1) \longleftrightarrow (N)$ <code>BOOKING</code> (Partial / Total)</li>
+<li><code>RESOURCE</code> $(1) \longleftrightarrow (N)$ <code>BOOKING</code> (Partial / Total)</li>
+<li><code>BOOKING</code> $(1) \longleftrightarrow (1)$ <code>BOOKING_APPROVAL</code> (Partial / Total)</li>
+<li><code>BOOKING</code> $(1) \longleftrightarrow (1)$ <code>USAGE_TELEMETRY_LOGS</code> (Partial / Total)</li>
+<li><code>BOOKING</code> $(1) \longleftrightarrow (1)$ <code>CANCELLATION_AUDIT</code> (Partial / Total)</li>
+</ul>
+<hr />
+<h2>4. PHASE 3: RELATIONAL DESIGN, FUNCTIONAL DEPENDENCIES &amp; NORMALIZATION</h2>
 <h3>4.1 Schema Definitions (13 Normalized Relational Tables)</h3>
-<p>1. `departments` (`dept_id` PK, `dept_code` UK, `dept_name`, `building_block`, `hod_email`)</p>
-<p>2. `user_roles` (`role_id` PK, `role_name` UK, `access_level`, `max_booking_duration_hrs`)</p>
-<p>3. `users` (`user_id` PK, `institutional_id` UK, `full_name`, `email` UK, `phone`, `role_id` FK, `dept_id` FK)</p>
-<p>4. `locations` (`location_id` PK, `location_code` UK, `campus_zone`, `building`, `floor_num`, `room_number`, `seating_capacity`)</p>
-<p>5. `resource_types` (`type_id` PK, `type_code` UK, `type_name`, `category`, `cooldown_mins`)</p>
-<p>6. `resources` (`resource_id` PK, `resource_tag` UK, `resource_name`, `type_id` FK, `location_id` FK, `owning_dept_id` FK)</p>
-<p>7. `resource_amenities` (`amenity_id` PK, `amenity_code` UK, `amenity_name`, `category`)</p>
-<p>8. `resource_amenity_map` (`resource_id` FK, `amenity_id` FK, `quantity`, `operational_status`, PK(`resource_id`, `amenity_id`))</p>
-<p>9. `bookings` (`booking_id` PK, `booking_reference` UK, `requested_by_user_id` FK, `resource_id` FK, `start_time`, `end_time`, `purpose`, `status`)</p>
-<p>10. `booking_approvals` (`approval_id` PK, `booking_id` FK/UK, `reviewed_by_user_id` FK, `decision`, `remarks`, `decided_at`)</p>
-<p>11. `maintenance_records` (`maint_id` PK, `resource_id` FK, `reported_by_user_id` FK, `issue_category`, `status`, `repair_cost`)</p>
-<p>12. `usage_telemetry_logs` (`log_id` PK, `booking_id` FK/UK, `actual_check_in`, `actual_check_out`, `peak_power_draw_watts`)</p>
-<p>13. `cancellation_audit` (`audit_id` PK, `booking_id` FK, `cancelled_by_user_id` FK, `reason`, `prior_status`, `cancelled_at`)</p>
+<ol>
+<li><code>departments</code> (<code>dept_id</code> PK, <code>dept_code</code> UK, <code>dept_name</code>, <code>building_block</code>, <code>hod_email</code>)</li>
+<li><code>user_roles</code> (<code>role_id</code> PK, <code>role_name</code> UK, <code>access_level</code>, <code>max_booking_duration_hrs</code>)</li>
+<li><code>users</code> (<code>user_id</code> PK, <code>institutional_id</code> UK, <code>full_name</code>, <code>email</code> UK, <code>phone</code>, <code>role_id</code> FK, <code>dept_id</code> FK)</li>
+<li><code>locations</code> (<code>location_id</code> PK, <code>location_code</code> UK, <code>campus_zone</code>, <code>building</code>, <code>floor_num</code>, <code>room_number</code>, <code>seating_capacity</code>)</li>
+<li><code>resource_types</code> (<code>type_id</code> PK, <code>type_code</code> UK, <code>type_name</code>, <code>category</code>, <code>cooldown_mins</code>)</li>
+<li><code>resources</code> (<code>resource_id</code> PK, <code>resource_tag</code> UK, <code>resource_name</code>, <code>type_id</code> FK, <code>location_id</code> FK, <code>owning_dept_id</code> FK)</li>
+<li><code>resource_amenities</code> (<code>amenity_id</code> PK, <code>amenity_code</code> UK, <code>amenity_name</code>, <code>category</code>)</li>
+<li><code>resource_amenity_map</code> (<code>resource_id</code> FK, <code>amenity_id</code> FK, <code>quantity</code>, <code>operational_status</code>, PK(<code>resource_id</code>, <code>amenity_id</code>))</li>
+<li><code>bookings</code> (<code>booking_id</code> PK, <code>booking_reference</code> UK, <code>requested_by_user_id</code> FK, <code>resource_id</code> FK, <code>start_time</code>, <code>end_time</code>, <code>purpose</code>, <code>status</code>)</li>
+<li><code>booking_approvals</code> (<code>approval_id</code> PK, <code>booking_id</code> FK/UK, <code>reviewed_by_user_id</code> FK, <code>decision</code>, <code>remarks</code>, <code>decided_at</code>)</li>
+<li><code>maintenance_records</code> (<code>maint_id</code> PK, <code>resource_id</code> FK, <code>reported_by_user_id</code> FK, <code>issue_category</code>, <code>status</code>, <code>repair_cost</code>)</li>
+<li><code>usage_telemetry_logs</code> (<code>log_id</code> PK, <code>booking_id</code> FK/UK, <code>actual_check_in</code>, <code>actual_check_out</code>, <code>peak_power_draw_watts</code>)</li>
+<li><code>cancellation_audit</code> (<code>audit_id</code> PK, <code>booking_id</code> FK, <code>cancelled_by_user_id</code> FK, <code>reason</code>, <code>prior_status</code>, <code>cancelled_at</code>)</li>
+</ol>
 <h3>4.2 Candidate Key Derivation (Attribute Closure Algorithm)</h3>
-<p>For `bookings`, let attribute set be $A = \{ \text{b\_id, b\_ref, user, res, start, end, purpose, status, created} \}$.</p>
-<p>Using the Armstrong closure iteration:</p>
-<p>$$\{\text{b\_id}\}^+ = A$$</p>
-<p>$$\{\text{b\_ref}\}^+ = A$$</p>
-<p>No proper subset of $\{\text{b\_id}\}$ or $\{\text{b\_ref}\}$ determines $A$. Thus, both are minimal candidate keys.</p>
+<p>For <code>bookings</code>, let attribute set be $A = { \text{b_id, b_ref, user, res, start, end, purpose, status, created} }$.
+Using the Armstrong closure iteration:
+$${\text{b_id}}^+ = A$$
+$${\text{b_ref}}^+ = A$$
+No proper subset of ${\text{b_id}}$ or ${\text{b_ref}}$ determines $A$. Thus, both are minimal candidate keys.</p>
 <h3>4.3 Normalization Proofs</h3>
-<li>**1NF:** Multi-valued amenities normalized into separate relation `resource_amenity_map`.</li>
-<li>**2NF:** In `resource_amenity_map` (Key: $\{\text{resource\_id, amenity\_id}\}$), non-prime attribute `quantity` depends on the full composite key. Attributes like `amenity_name` were separated into `resource_amenities` to eliminate partial dependencies.</li>
-<li>**3NF:** Transitive dependencies like $\text{user\_id} \to \text{dept\_id} \to \text{dept\_name}$ eliminated by creating standalone `departments` relation.</li>
-<li>**Lossless Join Proof (Heath's Theorem):**</li>
-<p>  For decomposition $R_1(\text{user\_id, name, dept\_id})$ and $R_2(\text{dept\_id, dept\_name})$:</p>
-<p>  $$R_1 \cap R_2 = \{\text{dept\_id}\}$$</p>
-<p>  Since $\text{dept\_id} \to R_2$, intersection is a superkey for $R_2$. Join is guaranteed lossless.</p>
-<li>**Dependency Preservation:** Every functional dependency $FD_1 \dots FD_{18}$ is fully embedded within decomposed relations.</li>
-<li>**BCNF Analysis:** Every determinant across tables is either a primary key or candidate key.</li>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>5. PHASE 4: SQL IMPLEMENTATION & OPERATIONAL DATASET</h2>
+<ul>
+<li><strong>1NF:</strong> Multi-valued amenities normalized into separate relation <code>resource_amenity_map</code>.</li>
+<li><strong>2NF:</strong> In <code>resource_amenity_map</code> (Key: ${\text{resource_id, amenity_id}}$), non-prime attribute <code>quantity</code> depends on the full composite key. Attributes like <code>amenity_name</code> were separated into <code>resource_amenities</code> to eliminate partial dependencies.</li>
+<li><strong>3NF:</strong> Transitive dependencies like $\text{user_id} \to \text{dept_id} \to \text{dept_name}$ eliminated by creating standalone <code>departments</code> relation.</li>
+<li><strong>Lossless Join Proof (Heath's Theorem):</strong>
+  For decomposition $R_1(\text{user_id, name, dept_id})$ and $R_2(\text{dept_id, dept_name})$:
+  $$R_1 \cap R_2 = {\text{dept_id}}$$
+  Since $\text{dept_id} \to R_2$, intersection is a superkey for $R_2$. Join is guaranteed lossless.</li>
+<li><strong>Dependency Preservation:</strong> Every functional dependency $FD_1 \dots FD_{18}$ is fully embedded within decomposed relations.</li>
+<li><strong>BCNF Analysis:</strong> Every determinant across tables is either a primary key or candidate key.</li>
+</ul>
+<hr />
+<h2>5. PHASE 4: SQL IMPLEMENTATION &amp; OPERATIONAL DATASET</h2>
 <h3>5.1 Dataset Verification</h3>
-<p>The operational dataset comprises **276 verified records** across all 13 tables:</p>
-<li>`departments`: 8</li>
-<li>`user_roles`: 5</li>
-<li>`users`: 25</li>
-<li>`locations`: 15</li>
-<li>`resource_types`: 6</li>
-<li>`resources`: 18</li>
-<li>`resource_amenities`: 12</li>
-<li>`resource_amenity_map`: 42</li>
-<li>`bookings`: 55</li>
-<li>`booking_approvals`: 35</li>
-<li>`maintenance_records`: 20</li>
-<li>`usage_telemetry_logs`: 25</li>
-<li>`cancellation_audit`: 11</li>
-<p>**Total System Records:** 276 (Syllabus expectation: 200+ $\implies$ **Passed**).</p>
+<p>The operational dataset comprises <strong>276 verified records</strong> across all 13 tables:
+- <code>departments</code>: 8
+- <code>user_roles</code>: 5
+- <code>users</code>: 25
+- <code>locations</code>: 15
+- <code>resource_types</code>: 6
+- <code>resources</code>: 18
+- <code>resource_amenities</code>: 12
+- <code>resource_amenity_map</code>: 42
+- <code>bookings</code>: 55
+- <code>booking_approvals</code>: 35
+- <code>maintenance_records</code>: 20
+- <code>usage_telemetry_logs</code>: 25
+- <code>cancellation_audit</code>: 11
+<strong>Total System Records:</strong> 276 (Syllabus expectation: 200+ $\implies$ <strong>Passed</strong>).</p>
 <h3>5.2 Advanced Complex SQL Queries</h3>
-<p>The suite demonstrates:</p>
-<p>1. **Multi-Table Joins:** 4-table joins correlating bookings with telemetry and departmental budgets.</p>
-<p>2. **Correlated Subqueries:** Identifying departments exceeding institutional mean lab hours.</p>
-<p>3. **Set Operations:** `UNION`, `INTERSECT`, and `EXCEPT` segregating highly utilized vs maintained assets.</p>
-<p>4. **Window Functions:**</p>
-<p>   - `DENSE_RANK() OVER (PARTITION BY rt.category ORDER BY hours DESC)`</p>
-<p>   - `LAG(b.end_time, 1) OVER (ORDER BY b.start_time)` computing idle turn-around buffer hours.</p>
-<p>5. **Common Table Expressions (CTEs):** Multi-stage monthly utilization and variance benchmarks.</p>
-<h3>5.3 B-Tree Index Optimization & EXPLAIN Query Plan</h3>
-<p>To prevent $O(N)$ full table scans on interval lookups, composite B-tree index `idx_bookings_res_interval` on `(resource_id, start_time, end_time, status)` was created.</p>
-<li>**EXPLAIN Output:**</li>
-<p>  ```</p>
-<p>  SEARCH bookings USING INDEX idx_bookings_res_interval (resource_id=? AND start_time<?)</p>
-<p>  ```</p>
-<p>  Converting scans to $O(\log N)$ logarithmic seeks.</p>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>6. PHASE 5: TRANSACTIONS, CONCURRENCY, TRIGGERS & SECURITY</h2>
+<p>The suite demonstrates:
+1. <strong>Multi-Table Joins:</strong> 4-table joins correlating bookings with telemetry and departmental budgets.
+2. <strong>Correlated Subqueries:</strong> Identifying departments exceeding institutional mean lab hours.
+3. <strong>Set Operations:</strong> <code>UNION</code>, <code>INTERSECT</code>, and <code>EXCEPT</code> segregating highly utilized vs maintained assets.
+4. <strong>Window Functions:</strong>
+   - <code>DENSE_RANK() OVER (PARTITION BY rt.category ORDER BY hours DESC)</code>
+   - <code>LAG(b.end_time, 1) OVER (ORDER BY b.start_time)</code> computing idle turn-around buffer hours.
+5. <strong>Common Table Expressions (CTEs):</strong> Multi-stage monthly utilization and variance benchmarks.</p>
+<h3>5.3 B-Tree Index Optimization &amp; EXPLAIN Query Plan</h3>
+<p>To prevent $O(N)$ full table scans on interval lookups, composite B-tree index <code>idx_bookings_res_interval</code> on <code>(resource_id, start_time, end_time, status)</code> was created.
+- <strong>EXPLAIN Output:</strong>
+  <code>SEARCH bookings USING INDEX idx_bookings_res_interval (resource_id=? AND start_time&lt;?)</code>
+  Converting scans to $O(\log N)$ logarithmic seeks.</p>
+<hr />
+<h2>6. PHASE 5: TRANSACTIONS, CONCURRENCY, TRIGGERS &amp; SECURITY</h2>
 <h3>6.1 Mandatory Advanced Concurrency Challenge</h3>
 <p>Syllabus requirement:</p>
-<p>> *"If Lab-305 is booked 10:00–12:00, a request for 11:00–13:00 must be rejected while 12:00–14:00 may be accepted. Demonstrate transaction isolation/concurrency using two sessions."*</p>
-<p>#### Automated Multi-Threaded Execution Log:</p>
-<pre>=======================================================================
- [ADVANCED DBMS CHALLENGE] TWO-SESSION CONCURRENCY & LOCK EXPERIMENT   
+<blockquote>
+<p><em>"If Lab-305 is booked 10:00–12:00, a request for 11:00–13:00 must be rejected while 12:00–14:00 may be accepted. Demonstrate transaction isolation/concurrency using two sessions."</em></p>
+</blockquote>
+<h4>Automated Multi-Threaded Execution Log:</h4>
+<pre><code>=======================================================================
+ [ADVANCED DBMS CHALLENGE] TWO-SESSION CONCURRENCY &amp; LOCK EXPERIMENT   
  Target Resource: Turing Lab-305 (resource_id = 1)                     
  Target Date: 2026-12-20                                               
 =======================================================================
@@ -245,7 +368,7 @@
 [SESSION_2] &gt;&gt;&gt; Transaction BEGIN IMMEDIATE requested for slot (11:00 to 13:00)
 [SESSION_1] &gt;&gt;&gt; Transaction BEGIN IMMEDIATE requested for slot (10:00 to 12:00)
 [SESSION_1] [COMMIT SUCCESS] Reservation locked and confirmed (62.9ms)!
-[SESSION_2] [ABORT & ROLLBACK] Blocked by trigger: COLLISION ERROR: Resource is already booked for an overlapping time interval. (67.4ms)
+[SESSION_2] [ABORT &amp; ROLLBACK] Blocked by trigger: COLLISION ERROR: Resource is already booked for an overlapping time interval. (67.4ms)
 
 -----------------------------------------------------------------------
 [SESSION_3] Testing Adjacent Request: 12:00 to 14:00 on Lab-305...
@@ -259,20 +382,22 @@
 3. Was 12:00-14:00 accepted?    : YES (Approved)
 4. Double-Booking Occurred?     : NO (Zero Integrity Violations)
 =======================================================================
-</pre>
+</code></pre>
 <h3>6.2 SQL Injection Defense (CO3)</h3>
-<li>**Attacker Payload:** `admin.central@campus.edu.in' OR '1'='1' --`</li>
-<li>**Dynamic Concatenation:** Leaked all 25 users.</li>
-<li>**Parameterized Precompiled AST:** Safely returned 0 rows, neutralizing token boundary manipulation.</li>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
+<ul>
+<li><strong>Attacker Payload:</strong> <code>admin.central@campus.edu.in' OR '1'='1' --</code></li>
+<li><strong>Dynamic Concatenation:</strong> Leaked all 25 users.</li>
+<li><strong>Parameterized Precompiled AST:</strong> Safely returned 0 rows, neutralizing token boundary manipulation.</li>
+</ul>
+<hr />
 <h2>7. PHASE 6: CO4 NOSQL EXTENSION (MONGODB 9.0)</h2>
 <h3>7.1 Automated Relational-to-Document ETL Pipeline</h3>
-<p>Executed `python nosql/etl_relational_to_mongo.py`:</p>
-<li>Extracted 20 structured maintenance records from SQLite.</li>
-<li>Transformed and enriched each with polymorphic telemetry (A100 chilled coolant pressure, drone motor RPM, resin printer laser hours).</li>
-<li>Loaded into MongoDB database `campus_dbms` collection `equipment_maintenance_telemetry`.</li>
+<p>Executed <code>python nosql/etl_relational_to_mongo.py</code>:
+- Extracted 20 structured maintenance records from SQLite.
+- Transformed and enriched each with polymorphic telemetry (A100 chilled coolant pressure, drone motor RPM, resin printer laser hours).
+- Loaded into MongoDB database <code>campus_dbms</code> collection <code>equipment_maintenance_telemetry</code>.</p>
 <h3>7.2 Aggregation Pipeline Output</h3>
-<pre>--- MONGODB AGGREGATION OUTPUT: HARDWARE FAILURE & COST ANALYSIS ---
+<pre><code>--- MONGODB AGGREGATION OUTPUT: HARDWARE FAILURE &amp; COST ANALYSIS ---
 CATEGORY             | ISSUE TYPE     | INCIDENTS  | CRITICAL   | TOTAL COST (INR) | AVG COST
 ----------------------------------------------------------------------------------------
 COMPUTE_CLUSTER      | COOLING        | 1          | 1          | Rs.    4500.00 | Rs.  4500.00
@@ -283,39 +408,156 @@ PORTABLE_EQUIPMENT   | AV             | 1          | 0          | Rs.     650.00
 PORTABLE_EQUIPMENT   | HARDWARE       | 1          | 0          | Rs.     450.00 | Rs.   450.00
 LAB_SPACE            | POWER          | 1          | 1          | Rs.     350.00 | Rs.   350.00
 LAB_SPACE            | CALIBRATION    | 1          | 0          | Rs.     350.00 | Rs.   350.00
-</pre>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>8. PHASE 7: TESTING & VERIFICATION EVIDENCE MATRIX</h2>
-<tr><td>Test ID</td><td>Category</td><td>Scenario</td><td>Expected</td><td>Observed</td><td>Status</td></tr>
-<p>| :--- | :--- | :--- | :--- | :--- | :--- |</p>
-<tr><td>**TC-01**</td><td>Positive</td><td>Valid booking request</td><td>Persistent row inserted</td><td>Inserted reference BKG-202611-001</td><td>**PASSED**</td></tr>
-<tr><td>**TC-02**</td><td>Boundary</td><td>$S = E$ (zero duration)</td><td>`chk_bkg_time` violation</td><td>`CHECK constraint failed`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-03**</td><td>Boundary</td><td>Negative room capacity</td><td>`chk_capacity` violation</td><td>`CHECK constraint failed`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-04**</td><td>FK Integrity</td><td>Non-existent `dept_id`</td><td>Foreign key violation</td><td>`FOREIGN KEY constraint failed`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-05**</td><td>UK Integrity</td><td>Duplicate `resource_tag`</td><td>Unique key violation</td><td>`UNIQUE constraint failed`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-06**</td><td>Collision</td><td>11:00–13:00 vs 10:00–12:00</td><td>Trigger abort</td><td>`COLLISION ERROR raised`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-07**</td><td>Adjacent</td><td>12:00–14:00 vs 10:00–12:00</td><td>Accepted</td><td>`COMMIT SUCCESS`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-08**</td><td>Maint Block</td><td>Booking during downtime</td><td>Maint trigger abort</td><td>`MAINTENANCE BLACKOUT ERROR`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-09**</td><td>Audit Trg</td><td>Booking cancelled</td><td>Audit row inserted</td><td>`cancellation_audit +1 row`</td><td>**PASSED**</td></tr>
-<tr><td>**TC-10**</td><td>ACID Commit</td><td>Multi-step booking+approval</td><td>Atomic commit</td><td>Both rows present</td><td>**PASSED**</td></tr>
-<tr><td>**TC-11**</td><td>ACID Rollback</td><td>Over-quota booking</td><td>Atomic rollback</td><td>Zero orphaned rows</td><td>**PASSED**</td></tr>
-<tr><td>**TC-12**</td><td>Savepoint</td><td>Equipment assignment fails</td><td>Partial rollback</td><td>Primary hall retained</td><td>**PASSED**</td></tr>
-<tr><td>**TC-13**</td><td>Concurrency</td><td>2 concurrent sessions</td><td>Exactly 1 commits</td><td>Thread 1 Commit, Thread 2 Rollback</td><td>**PASSED**</td></tr>
-<tr><td>**TC-14**</td><td>Security</td><td>`' OR '1'='1' --` payload</td><td>0 records leaked</td><td>0 rows returned</td><td>**PASSED**</td></tr>
-<tr><td>**TC-15**</td><td>NoSQL ETL</td><td>SQLite $\to$ MongoDB sync</td><td>Aggregation completes</td><td>20 docs synced, analytics verified</td><td>**PASSED**</td></tr>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
+</code></pre>
+<hr />
+<h2>8. PHASE 7: TESTING &amp; VERIFICATION EVIDENCE MATRIX</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Test ID</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: left;">Expected</th>
+<th style="text-align: left;">Observed</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-01</strong></td>
+<td style="text-align: left;">Positive</td>
+<td style="text-align: left;">Valid booking request</td>
+<td style="text-align: left;">Persistent row inserted</td>
+<td style="text-align: left;">Inserted reference BKG-202611-001</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-02</strong></td>
+<td style="text-align: left;">Boundary</td>
+<td style="text-align: left;">$S = E$ (zero duration)</td>
+<td style="text-align: left;"><code>chk_bkg_time</code> violation</td>
+<td style="text-align: left;"><code>CHECK constraint failed</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-03</strong></td>
+<td style="text-align: left;">Boundary</td>
+<td style="text-align: left;">Negative room capacity</td>
+<td style="text-align: left;"><code>chk_capacity</code> violation</td>
+<td style="text-align: left;"><code>CHECK constraint failed</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-04</strong></td>
+<td style="text-align: left;">FK Integrity</td>
+<td style="text-align: left;">Non-existent <code>dept_id</code></td>
+<td style="text-align: left;">Foreign key violation</td>
+<td style="text-align: left;"><code>FOREIGN KEY constraint failed</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-05</strong></td>
+<td style="text-align: left;">UK Integrity</td>
+<td style="text-align: left;">Duplicate <code>resource_tag</code></td>
+<td style="text-align: left;">Unique key violation</td>
+<td style="text-align: left;"><code>UNIQUE constraint failed</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-06</strong></td>
+<td style="text-align: left;">Collision</td>
+<td style="text-align: left;">11:00–13:00 vs 10:00–12:00</td>
+<td style="text-align: left;">Trigger abort</td>
+<td style="text-align: left;"><code>COLLISION ERROR raised</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-07</strong></td>
+<td style="text-align: left;">Adjacent</td>
+<td style="text-align: left;">12:00–14:00 vs 10:00–12:00</td>
+<td style="text-align: left;">Accepted</td>
+<td style="text-align: left;"><code>COMMIT SUCCESS</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-08</strong></td>
+<td style="text-align: left;">Maint Block</td>
+<td style="text-align: left;">Booking during downtime</td>
+<td style="text-align: left;">Maint trigger abort</td>
+<td style="text-align: left;"><code>MAINTENANCE BLACKOUT ERROR</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-09</strong></td>
+<td style="text-align: left;">Audit Trg</td>
+<td style="text-align: left;">Booking cancelled</td>
+<td style="text-align: left;">Audit row inserted</td>
+<td style="text-align: left;"><code>cancellation_audit +1 row</code></td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-10</strong></td>
+<td style="text-align: left;">ACID Commit</td>
+<td style="text-align: left;">Multi-step booking+approval</td>
+<td style="text-align: left;">Atomic commit</td>
+<td style="text-align: left;">Both rows present</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-11</strong></td>
+<td style="text-align: left;">ACID Rollback</td>
+<td style="text-align: left;">Over-quota booking</td>
+<td style="text-align: left;">Atomic rollback</td>
+<td style="text-align: left;">Zero orphaned rows</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-12</strong></td>
+<td style="text-align: left;">Savepoint</td>
+<td style="text-align: left;">Equipment assignment fails</td>
+<td style="text-align: left;">Partial rollback</td>
+<td style="text-align: left;">Primary hall retained</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-13</strong></td>
+<td style="text-align: left;">Concurrency</td>
+<td style="text-align: left;">2 concurrent sessions</td>
+<td style="text-align: left;">Exactly 1 commits</td>
+<td style="text-align: left;">Thread 1 Commit, Thread 2 Rollback</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-14</strong></td>
+<td style="text-align: left;">Security</td>
+<td style="text-align: left;"><code>' OR '1'='1' --</code> payload</td>
+<td style="text-align: left;">0 records leaked</td>
+<td style="text-align: left;">0 rows returned</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-15</strong></td>
+<td style="text-align: left;">NoSQL ETL</td>
+<td style="text-align: left;">SQLite $\to$ MongoDB sync</td>
+<td style="text-align: left;">Aggregation completes</td>
+<td style="text-align: left;">20 docs synced, analytics verified</td>
+<td style="text-align: left;"><strong>PASSED</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2>9. PROJECT ENHANCEMENT: LIVE DEMONSTRATION PORTAL</h2>
-<p>An interactive web dashboard (`dashboard/app.py`) was engineered using Python standard library:</p>
-<li>**Port:** `http://127.0.0.1:8080`</li>
-<li>**Interactive Race Simulator:** Triggers two simultaneous threads with live status cards.</li>
-<li>**Interactive SQLi Defense Lab:** Demonstrates dynamic string leak vs parameterized AST security.</li>
-<li>**MongoDB Aggregation Explorer:** Visualizes hardware failure patterns in real time.</li>
-<hr style="border:0; height:1px; background:#cbd5e1; margin:20px 0;">
-<h2>10. CONCLUSION & FUTURE DIRECTIONS</h2>
-<p>The Smart Campus Resource & Lab Booking System demonstrates an end-to-end, high-integrity DBMS implementation adhering strictly to course outcomes CO1 through CO4.</p>
+<p>An interactive web dashboard (<code>dashboard/app.py</code>) was engineered using Python standard library:
+- <strong>Port:</strong> <code>http://127.0.0.1:8080</code>
+- <strong>Interactive Race Simulator:</strong> Triggers two simultaneous threads with live status cards.
+- <strong>Interactive SQLi Defense Lab:</strong> Demonstrates dynamic string leak vs parameterized AST security.
+- <strong>MongoDB Aggregation Explorer:</strong> Visualizes hardware failure patterns in real time.</p>
+<hr />
+<h2>10. CONCLUSION &amp; FUTURE DIRECTIONS</h2>
+<p>The Smart Campus Resource &amp; Lab Booking System demonstrates an end-to-end, high-integrity DBMS implementation adhering strictly to course outcomes CO1 through CO4.</p>
 <p>By enforcing concurrency controls at both database transaction and trigger levels, the system guarantees zero scheduling collisions and provides institutional transparency.</p>
 <p>Future enhancements include deploying the relational schema on Google Cloud SQL, integrating RFID hardware readers for physical tap-in check-in, and training predictive demand forecasting models on the MongoDB telemetry data lake.</p>
-
 </div>
+
 </body>
 </html>
