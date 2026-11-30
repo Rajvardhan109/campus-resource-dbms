@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+.system_generated/
+*.log
+.DS_Store
