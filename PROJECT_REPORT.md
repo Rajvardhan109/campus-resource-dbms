@@ -101,6 +101,8 @@ The system serves five core user personas:
 
 ## 3. PHASE 2: CONCEPTUAL DATABASE DESIGN (ER / EER MODELING)
 
+![Figure 2.1: Extended Entity-Relationship Conceptual Architecture](docs/images/eer_diagram.png)
+
 ### 3.1 EER Specialization Hierarchy
 All physical and movable campus facilities generalize into a master `RESOURCE` entity, which decomposes into two disjoint, total subclasses:
 ```
@@ -244,6 +246,8 @@ Syllabus requirement:
 =======================================================================
 ```
 
+![Figure 5.1: Two-Session Concurrency & Locking Timeline](docs/images/concurrency_timeline.png)
+
 ### 6.2 SQL Injection Defense (CO3)
 - **Attacker Payload:** `admin.central@campus.edu.in' OR '1'='1' --`
 - **Dynamic Concatenation:** Leaked all 25 users.
@@ -304,6 +308,10 @@ An interactive web dashboard (`dashboard/app.py`) was engineered using Python st
 - **Interactive Race Simulator:** Triggers two simultaneous threads with live status cards.
 - **Interactive SQLi Defense Lab:** Demonstrates dynamic string leak vs parameterized AST security.
 - **MongoDB Aggregation Explorer:** Visualizes hardware failure patterns in real time.
+
+| Screenshot 7.1: Master Verification Suite (Terminal) | Screenshot 7.2: Live Demonstration Dashboard (Web UI) |
+| :---: | :---: |
+| ![Screenshot 7.1: Master Verification Suite](docs/images/terminal_test_suite_ss.png) | ![Screenshot 7.2: Live Demonstration Dashboard](docs/images/dashboard_overview_ss.png) |
 
 ---
 

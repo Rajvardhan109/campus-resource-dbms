@@ -393,27 +393,10 @@ WHERE b.resource_id = :target_resource_id
     <p>
       The conceptual model represents campus organizational hierarchy, spatial building allocations, physical compute assets, and transactional reservation lifecycles.
     </p>
-    <pre>
-                        +----------------------------+
-                        |          RESOURCE          |
-                        | (Generalized Superclass)   |
-                        | PK: resource_id            |
-                        | UK: resource_tag           |
-                        +--------------+-------------+
-                                       |
-                                     ( d )  Disjoint, Total
-                                    /     \\
-                                   /       \\
-                                  v         v
-        +---------------------------+     +---------------------------+
-        |      PHYSICAL_SPACE       |     |     MOVABLE_EQUIPMENT     |
-        |  (Specialized Subclass)   |     |  (Specialized Subclass)   |
-        |---------------------------|     |---------------------------|
-        | seating_capacity (int)    |     | serial_number (string)    |
-        | workstation_count (int)   |     | battery_operated (bool)   |
-        | is_air_conditioned (bool) |     | storage_locker_id (int)   |
-        +---------------------------+     +---------------------------+
-    </pre>
+<div style="text-align:center; margin:4px 0;">
+  <img src="C:/Users/MARCOS/.gemini/antigravity/scratch/campus-resource-dbms/docs/images/eer_diagram.png" style="width:100%; max-height:190px; border:0.5pt solid #cbd5e1; border-radius:2px;">
+  <div style="font-size:7.5pt; color:#64748b; font-weight:bold; margin-top:2px;">Figure 2.1: Extended Entity-Relationship (EER) Conceptual Architecture</div>
+</div>
 
     <h2>2. Structural Constraints (Cardinality &amp; Participation Matrix)</h2>
     <table style="font-size: 8pt;">
@@ -548,8 +531,8 @@ WHERE b.resource_id = :target_resource_id
 
     <h2>3. Candidate Key Closure Computation (Armstrong's Axioms)</h2>
     <p style="font-size: 8.5pt;">
-      Let relation $R = \{BOOKINGS}$ with attributes $A = \\{ \{b\\_id, b\\_ref, req\\_user, res\\_id, start, end, status} \\}$.
-      Applying closure algorithm $X^{(i+1)} = X^{(i)} UNION \\{ Y \| W \-> Y \AND W \<= X^{(i)} \\}$:
+      Let relation $R = {BOOKINGS}$ with attributes $A = {b_id, b_ref, req_user, res_id, start, end, status}$.
+      Applying closure algorithm $X^{(i+1)} = X^{(i)} UNION { Y | W -&gt; Y AND W &lt;= X^{(i)} }$:
     </p>
     <div style="background:#f1f5f9; padding:6px 10px; font-family:Courier; font-size:8.5pt; margin:4px 0;">
       {b_id}^+ = {b_id, b_ref, req_user, res_id, start, end, status} = A  ==&gt; Minimal Key<br>
@@ -569,7 +552,7 @@ WHERE b.resource_id = :target_resource_id
     <ul>
       <li><strong>1NF Transformation:</strong> <code>amenities_list</code> contained non-atomic comma-separated strings (e.g., <em>"A100 GPU: 8, 10G Fiber: 2"</em>). Decomposed into atomic tuples where each cell contains indivisible scalar domains.</li>
       <li><strong>2NF Transformation:</strong> Eliminated partial dependencies on composite keys. In associative entity <code>resource_amenity_map</code> (Key: <code>{resource_id, amenity_id}</code>), non-prime attribute <code>amenity_name</code> was functionally dependent on only <code>amenity_id</code>. Separated into <code>resource_amenities</code>.</li>
-      <li><strong>3NF Transformation:</strong> Eliminated transitive dependencies. In user booking tuples, $\{user\\_id} \-> \{dept\\_id} \-> \{dept\\_name}$. Here $\{dept\\_id} \-> \{dept\\_name}$ violated 3NF because $\{dept\\_id}$ was not a superkey. Decomposed into standalone <code>departments</code> relation.</li>
+      <li><strong>3NF Transformation:</strong> Eliminated transitive dependencies. In user booking tuples, {user_id} -&gt; {dept_id} -&gt; {dept_name}. Here {dept_id} -&gt; {dept_name} violated 3NF because {dept_id} was not a superkey. Decomposed into standalone <code>departments</code> relation.</li>
     </ul>
 
     <h2>2. Lossless Join Decomposition Proof (Heath's Theorem)</h2>
@@ -597,7 +580,7 @@ WHERE b.resource_id = :target_resource_id
       (UNION(Project_Ri(F)))^+ = F^+
     </div>
     <p>
-      In our architecture, every single functional dependency $\{FD-01}$ through $\{FD-12}$ is localized within a single decomposed table (e.g., $\{FD-01}$ in <code>departments</code>, $\{FD-04}$ in <code>users</code>, $\{FD-07}$ in <code>resources</code>). Hence, dependency preservation is 100% satisfied.
+      In our architecture, every single functional dependency {FD-01} through {FD-12} is localized within a single decomposed table (e.g., {FD-01} in <code>departments</code>, {FD-04} in <code>users</code>, {FD-07} in <code>resources</code>). Hence, dependency preservation is 100% satisfied.
     </p>
     <p>
       <strong>BCNF Compliance:</strong> In all relations, every determinant is either a Primary Key or a Unique Candidate Key. All 13 tables satisfy both 3NF and BCNF simultaneously without compromising dependency preservation.
@@ -868,7 +851,7 @@ ORDER BY mrs.booking_month DESC, hours_utilized DESC;
 
     <h2>2. B-Tree Performance Indexing Strategy</h2>
     <p style="font-size:8.5pt;">
-      Checking interval overlaps ($S_{\{new}} &lt; E_{\{exist}} \AND S_{\{exist}} &lt; E_{\{new}}$) requires scanning the bookings table on every reservation. Without indexing, this degrades into an $O(N)$ full table scan:
+      Checking interval overlaps (S_new &lt; E_exist AND S_exist &lt; E_new) requires scanning the bookings table on every reservation. Without indexing, this degrades into an $O(N)$ full table scan:
     </p>
     <pre>
 -- Composite B-Tree Index for Sub-Millisecond Overlap Checking
@@ -926,16 +909,10 @@ COMMIT; -- Primary hall reservation is safely committed!
     <p style="font-size:8.5pt;">
       A multi-threaded Python engine (<code>concurrency_simulator.py</code>) spawned Session 1 and Session 2 simultaneously via thread barrier synchronization:
     </p>
-    <pre>
-[SESSION_1] >>> Transaction BEGIN IMMEDIATE requested for slot (10:00 to 12:00)
-[SESSION_2] >>> Transaction BEGIN IMMEDIATE requested for slot (11:00 to 13:00)
-[SESSION_1] [COMMIT SUCCESS] Reservation locked and confirmed (62.9ms)!
-[SESSION_2] [ABORT &amp; ROLLBACK] Blocked by trigger: COLLISION ERROR: 
-            Resource is already booked for an overlapping time interval. (67.4ms)
-
-[SESSION_3] Testing Adjacent Request: 12:00 to 14:00 on Lab-305...
-[SESSION_3] [COMMIT SUCCESS] Adjacent slot 12:00-14:00 successfully booked!
-    </pre>
+<div style="text-align:center; margin:4px 0;">
+  <img src="C:/Users/MARCOS/.gemini/antigravity/scratch/campus-resource-dbms/docs/images/concurrency_timeline.png" style="width:100%; max-height:140px; border:0.5pt solid #cbd5e1; border-radius:2px;">
+  <div style="font-size:7.5pt; color:#64748b; font-weight:bold; margin-top:2px;">Figure 5.1: Two-Session Concurrency &amp; Locking Timeline on Turing Lab-305</div>
+</div>
 
     <h2>3. Concurrency Verification Verdict</h2>
     <table style="font-size: 8pt;">
@@ -958,7 +935,7 @@ COMMIT; -- Primary hall reservation is safely committed!
           <td>Session 2 (Thread B)</td>
           <td>11:00 &ndash; 13:00 (Overlap)</td>
           <td><span style="color:#b91c1c; font-weight:bold;">ABORT &amp; ROLLBACK</span></td>
-          <td>Trigger detected interval collision ($11 &lt; 12 \AND 13 &gt; 10$).</td>
+          <td>Trigger detected interval collision (11 &lt; 12 AND 13 &gt; 10).</td>
         </tr>
         <tr>
           <td>Session 3 (Thread C)</td>
@@ -1046,15 +1023,19 @@ LAB_SPACE            | CALIBRATION    | 1          | 0          | Rs.     350.00
       </tbody>
     </table>
 
-    <h2>2. Live Interactive Demonstration Portal Enhancement</h2>
-    <p style="font-size:8.5pt;">
-      A zero-dependency Python web application (<code>dashboard/app.py</code>) running on port 8080 allows examiners to test the system live with one click:
-    </p>
-    <ul>
-      <li><strong>Interactive Concurrency Trigger:</strong> Real-time race condition execution visualizer.</li>
-      <li><strong>SQLi Attack Sandbox:</strong> Side-by-side comparison of string concatenation vs parameterized security.</li>
-      <li><strong>MongoDB Live Feeds:</strong> Real-time hardware downtime analytics loaded from local MongoDB.</li>
-    </ul>
+<h2>2. Live Demonstration Portal &amp; Test Suite Verification Screenshots</h2>
+<table style="width:100%; border:none; margin:3px 0;">
+  <tr>
+    <td style="width:50%; border:none; text-align:center; padding:2px;">
+      <img src="C:/Users/MARCOS/.gemini/antigravity/scratch/campus-resource-dbms/docs/images/terminal_test_suite_ss.png" style="width:98%; border:0.5pt solid #cbd5e1; border-radius:2px;">
+      <div style="font-size:6.8pt; color:#64748b; font-weight:bold; margin-top:1px;">Screenshot 7.1: Master Verification Suite (Terminal)</div>
+    </td>
+    <td style="width:50%; border:none; text-align:center; padding:2px;">
+      <img src="C:/Users/MARCOS/.gemini/antigravity/scratch/campus-resource-dbms/docs/images/dashboard_overview_ss.png" style="width:98%; border:0.5pt solid #cbd5e1; border-radius:2px;">
+      <div style="font-size:6.8pt; color:#64748b; font-weight:bold; margin-top:1px;">Screenshot 7.2: Live Demonstration Dashboard (Web UI)</div>
+    </td>
+  </tr>
+</table>
 
     <h2>3. Conclusion &amp; Future Scope</h2>
     <p style="font-size:8.5pt;">
