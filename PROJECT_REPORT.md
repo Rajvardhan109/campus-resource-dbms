@@ -1,12 +1,12 @@
 # REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT REPORT
 ## SMART CAMPUS RESOURCE & LAB BOOKING SYSTEM
-**Course Code:** ETCCMS304 | **Course Name:** Database Management Systems  
-**Program:** B.Tech. Computer Science & Engineering / Data Science / Cyber Security (Semester III)  
-**Academic Year:** 2026–2027  
 
-**Submitted By:**  
-**Name:** Rajvardhan Singh  
-**Email:** rajvardhan9875@gmail.com  
+**Submitted By:** Rajvardhan Singh  
+**Roll Number:** 2501010132  
+**Course:** B.Tech - Computer Science and Engineering  
+**Subject:** Database Management System (DBMS)  
+**Academic Session:** 2026-2027  
+**Course Code:** ETCCMS304  
 **Course Outcomes Addressed:** CO1, CO2, CO3, CO4  
 
 ---

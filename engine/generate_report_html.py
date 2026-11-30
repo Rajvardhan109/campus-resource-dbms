@@ -7,6 +7,7 @@ html_path = os.path.join(os.path.dirname(__file__), "..", "PROJECT_REPORT.html")
 with open(md_path, "r", encoding="utf-8") as f:
     text = f.read()
 
+# Replace any markdown headers or text with clean page break anchors if needed
 # Convert markdown using tables and code extensions
 body_html = markdown.markdown(text, extensions=["tables", "fenced_code"])
 
@@ -17,158 +18,197 @@ full_html = f"""<!DOCTYPE html>
 <title>DBMS Capstone Project Report - ETCCMS304</title>
 <style>
   @page {{
-    size: A4;
-    margin: 16mm 18mm 18mm 18mm;
+    size: A4 portrait;
+    margin: 15mm 16mm 18mm 16mm;
+    @top-right {{
+      content: "ETCCMS304: DBMS Capstone Project";
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }}
     @bottom-center {{
-      content: counter(page);
+      content: "Page " counter(page);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
     }}
   }}
   body {{
-    font-family: 'Times New Roman', Times, serif;
-    line-height: 1.5;
-    color: #111827;
-    max-width: 850px;
-    margin: auto;
-    padding: 20px;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    color: #1e293b;
+    font-size: 10pt;
   }}
   h1 {{
-    font-family: 'Segoe UI', Arial, sans-serif;
     color: #0f172a;
-    border-bottom: 2.5px solid #1e3a8a;
-    padding-bottom: 6px;
-    margin-top: 30px;
-    font-size: 20px;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 4px;
+    margin-top: 22px;
+    margin-bottom: 8px;
+    font-size: 13.5pt;
+    font-weight: bold;
     text-transform: uppercase;
   }}
   h2 {{
-    font-family: 'Segoe UI', Arial, sans-serif;
     color: #1e3a8a;
     border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 4px;
-    margin-top: 24px;
-    font-size: 16px;
+    padding-bottom: 3px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-size: 11.5pt;
+    font-weight: bold;
   }}
   h3 {{
-    font-family: 'Segoe UI', Arial, sans-serif;
     color: #334155;
-    margin-top: 18px;
-    font-size: 14px;
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-size: 10pt;
+    font-weight: bold;
   }}
-  p, li {{
-    font-size: 13px;
+  p {{
+    margin: 4px 0 6px 0;
     text-align: justify;
+  }}
+  li {{
+    margin: 2px 0;
+  }}
+  ul, ol {{
+    margin: 4px 0 8px 16px;
+    padding: 0;
   }}
   table {{
     width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-    font-size: 11px;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 8px 0 12px 0;
+    font-size: 8pt;
+    border: 0.5pt solid #94a3b8;
   }}
   th, td {{
-    border: 1px solid #94a3b8;
-    padding: 6px 9px;
+    border: 0.5pt solid #cbd5e1;
+    padding: 4px 6px;
     text-align: left;
     vertical-align: top;
   }}
   th {{
     background-color: #f1f5f9;
     color: #0f172a;
-    font-weight: 700;
+    font-weight: bold;
   }}
   tr:nth-child(even) {{
     background-color: #f8fafc;
   }}
   pre {{
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 10.5px;
+    font-family: Courier, monospace;
+    font-size: 7.5pt;
     background-color: #f8fafc;
     color: #0f172a;
-    border: 1px solid #cbd5e1;
-    padding: 10px;
-    border-radius: 4px;
-    overflow-x: auto;
-    line-height: 1.4;
+    border: 0.5pt solid #cbd5e1;
+    padding: 6px 8px;
+    margin: 6px 0;
+    line-height: 1.25;
   }}
   code {{
-    font-family: 'Consolas', monospace;
-    font-size: 11px;
+    font-family: Courier, monospace;
+    font-size: 8pt;
     background-color: #f1f5f9;
-    padding: 1px 4px;
-    border-radius: 3px;
     color: #0369a1;
   }}
   pre code {{
     background-color: transparent;
-    padding: 0;
     color: inherit;
   }}
+  hr {{
+    border: 0;
+    height: 0.5pt;
+    background: #cbd5e1;
+    margin: 12px 0;
+  }}
   .cover-page {{
-    border: 3px double #1e3a8a;
-    padding: 40px 30px;
+    border: 2pt solid #1e3a8a;
+    padding: 30px 20px;
     text-align: center;
-    margin-bottom: 30px;
     background: #ffffff;
-    border-radius: 4px;
+    margin-top: 10px;
   }}
   .cover-inst {{
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 11pt;
+    font-weight: bold;
     color: #475569;
     letter-spacing: 1.5px;
-    font-family: 'Segoe UI', Arial, sans-serif;
   }}
   .cover-title {{
-    font-size: 22px;
-    font-weight: 800;
+    font-size: 17pt;
+    font-weight: bold;
     color: #1e3a8a;
-    margin: 18px 0 8px 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 14px 0 6px 0;
   }}
   .cover-subtitle {{
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 10.5pt;
+    font-weight: bold;
     color: #64748b;
-    margin-bottom: 20px;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    margin-bottom: 14px;
   }}
-  .cover-meta {{
-    margin-top: 30px;
-    font-size: 13px;
-    color: #1e293b;
-    line-height: 1.9;
+  .cover-box {{
+    width: 90%;
+    margin: 20px auto;
+    border: 1pt solid #cbd5e1;
+    background: #f8fafc;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 9.5pt;
+    line-height: 1.7;
   }}
   .page-break {{
     page-break-after: always;
-    break-after: page;
   }}
   @media print {{
-    body {{ padding: 0; max-width: 100%; }}
     .no-print {{ display: none; }}
   }}
 </style>
 </head>
 <body>
 
-<div class="no-print" style="background:#e0e7ff; padding:12px 18px; border-radius:6px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; font-family:'Segoe UI',sans-serif;">
-  <span style="font-weight:600; color:#3730a3;">📄 ETCCMS304 DBMS Capstone Project Submission Report</span>
-  <button onclick="window.print()" style="background:#4338ca; color:white; border:none; padding:7px 16px; border-radius:5px; font-weight:bold; cursor:pointer;">🖨️ Print / Save as PDF</button>
+<div class="no-print" style="background:#e0e7ff; padding:10px 16px; border-radius:6px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+  <span style="font-weight:bold; color:#3730a3; font-size:10pt;">[DOCUMENT] ETCCMS304 DBMS Capstone Project Submission Report</span>
+  <button onclick="window.print()" style="background:#4338ca; color:white; border:none; padding:6px 14px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:9pt;">Print / Save as PDF</button>
 </div>
 
 <div class="cover-page">
   <div class="cover-inst">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
   <div class="cover-title">SMART CAMPUS RESOURCE &amp; LAB BOOKING SYSTEM</div>
-  <div class="cover-subtitle">REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT (ETCCMS304)</div>
-  <hr style="width: 50%; border: 0; height: 1.5px; background: #cbd5e1; margin: 18px auto;">
-  <div class="cover-meta">
-    <strong>Academic Degree:</strong> Bachelor of Technology (B.Tech.)<br>
-    <strong>Specialization:</strong> Computer Science &amp; Engineering / Cyber Security / Data Science<br>
-    <strong>Semester:</strong> III &nbsp;|&nbsp; <strong>Academic Year:</strong> 2026–2027<br><br>
-    <strong>Submitted by:</strong><br>
-    <span style="font-size:16px; font-weight:bold; color:#0f172a; font-family:'Segoe UI', Arial, sans-serif;">Rajvardhan Singh</span><br>
-    Institutional Email: <code>rajvardhan9875@gmail.com</code><br><br>
-    <strong>Curriculum Outcomes Addressed:</strong> CO1 (Relational Design &amp; Normalization), CO2 (Complex SQL &amp; Optimization),<br>
-    CO3 (ACID, Concurrency &amp; Security), CO4 (NoSQL Document Store &amp; Polyglot Persistence)
+  <div class="cover-subtitle">REAL-TIME DATABASE MANAGEMENT SYSTEMS CAPSTONE PROJECT</div>
+  <hr style="width: 50%; border: 0; height: 1pt; background: #cbd5e1; margin: 12px auto;">
+  
+  <div class="cover-box">
+    <table style="width: 100%; border: none; margin: 0; font-size: 9.5pt;">
+      <tr>
+        <td style="border:none; font-weight:bold; width:34%; color:#475569; padding:4px 0;">Submitted By:</td>
+        <td style="border:none; font-weight:bold; color:#0f172a; font-size:10.5pt; padding:4px 0;">Rajvardhan Singh</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Roll Number:</td>
+        <td style="border:none; font-weight:bold; color:#1e3a8a; font-size:10pt; padding:4px 0;">2501010132</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Course:</td>
+        <td style="border:none; color:#1e293b; padding:4px 0;">B.Tech - Computer Science and Engineering</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Subject:</td>
+        <td style="border:none; color:#1e293b; padding:4px 0;">Database Management System (DBMS)</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Academic Session:</td>
+        <td style="border:none; color:#1e293b; padding:4px 0;">2026-2027</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Course Code:</td>
+        <td style="border:none; color:#1e293b; padding:4px 0;">ETCCMS304 (Semester III)</td>
+      </tr>
+      <tr>
+        <td style="border:none; font-weight:bold; color:#475569; padding:4px 0;">Course Outcomes:</td>
+        <td style="border:none; color:#1e293b; padding:4px 0;">CO1 (ER &amp; Normalization), CO2 (Complex SQL), CO3 (ACID &amp; Security), CO4 (NoSQL)</td>
+      </tr>
+    </table>
   </div>
 </div>
 
